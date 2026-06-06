@@ -1,13 +1,12 @@
-from locust import HttpUser, task, between
+from locust import HttpUser,task,between
 
 class MyStressTestUser(HttpUser):
-    wait_time = between(1, 2)
+    wait_time= between(1,2)
 
     @task
-    def get_posts_users(self):
+    def health_check(self):
         self.client.get("/health")
-    @task
-    def get_posts_users(self):
-        self.client.get("/")
         
-      
+    @task(2)
+    def home(self):
+        self.client.get("/")

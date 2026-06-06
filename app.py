@@ -1,15 +1,16 @@
 from flask import Flask
 
-app = Flask(__name__)
+app=Flask(__name__)
 
+#http://localhost:5000/
 @app.route("/")
 def home():
-    return "Hello Performance Testing"
+    return "Hello Performance Testing!"
 
-@app.route("/")
+#http://localhost:5000/health
+@app.route("/health")
 def health():
     return {"status":"ok"}
- 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     app.run(host="0.0.0.0",port=5000)
